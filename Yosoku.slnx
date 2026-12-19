@@ -6,7 +6,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Yosoku.AlphaVantage/Yosoku.AlphaVantage.csproj" />
-    <Project Path="src/Yosoku.Core/Yosoku.Core.csproj" Id="e16f50ba-730a-464b-9477-aa5b91bb6cf6" />
+    <Project Path="src/Yosoku.Core/Yosoku.Core.csproj" Id="90fca472-4b25-4c1b-b440-5c0e036d994e" />
     <Project Path="src/Yosoku.Worker/Yosoku.Worker.csproj" />
   </Folder>
 </Solution>
