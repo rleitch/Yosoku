@@ -5,7 +5,7 @@ using Yosoku.AlphaVantage.JsonConverters;
 
 namespace Yosoku.AlphaVantage.JsonConverterFactories;
 
-public class NoneSafeFloatConverterFactory(
+public class NoneSafeDecimalConverterFactory(
     ILogger<NoneSafeDecimalConverter> logger) 
     : JsonConverterFactory
 {

@@ -2,7 +2,7 @@
 
 namespace Yosoku.AlphaVantage.Models;
 
-public class IncomeStatement
+public class IncomeStatement : IStatement
 {
     // Core Income Metrics
     [JsonPropertyName("comprehensiveIncomeNetOfTax")]

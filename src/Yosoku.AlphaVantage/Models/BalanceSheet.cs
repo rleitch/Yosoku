@@ -2,7 +2,7 @@
 
 namespace Yosoku.AlphaVantage.Models;
 
-public class BalanceSheet
+public class BalanceSheet : IStatement
 {
     [JsonPropertyName("accumulatedDepreciationAmortizationPPE")]
     public decimal? AccumulatedDepreciationAmortizationPPE { get; set; }

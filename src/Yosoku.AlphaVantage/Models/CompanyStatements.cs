@@ -3,6 +3,7 @@
 namespace Yosoku.AlphaVantage.Models;
 
 public class CompanyStatements<T>
+    where T : IStatement
 {
     [JsonPropertyName("symbol")]
     public required string Symbol { get; set; }

@@ -2,7 +2,7 @@
 
 namespace Yosoku.AlphaVantage.Models;
 
-public class CashFlow
+public class CashFlow : IStatement
 {
     [JsonPropertyName("capitalExpenditures")]
     public decimal? CapitalExpenditures { get; set; }
