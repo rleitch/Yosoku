@@ -5,5 +5,10 @@
   <Folder Name="/src/">
     <Project Path="src/Yosoku.AlphaVantage/Yosoku.AlphaVantage.csproj" />
     <Project Path="src/Yosoku.Scoring/Yosoku.Scoring.csproj" Id="ef387e51-d504-4350-907e-e529e188a2d7" />
+    <Project Path="src/Yosoku.Engine/Yosoku.Engine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Yosoku.AlphaVantage.Tests/Yosoku.AlphaVantage.Tests.csproj" />
+    <Project Path="tests/Yosoku.Engine.Tests/Yosoku.Engine.Tests.csproj" />
   </Folder>
 </Solution>

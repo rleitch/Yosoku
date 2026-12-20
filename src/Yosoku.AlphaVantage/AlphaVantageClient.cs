@@ -83,17 +83,44 @@ public class AlphaVantageClient(
         {
             await Wait();
             response = await httpClient.GetStringAsync(url, token);
-            if(!response.Contains("Invalid API call", StringComparison.InvariantCultureIgnoreCase))
+            EnsureResponseIsValid(functionName, symbol, response);
+
+            await cache.SetStringAsync(cacheKey, response, new DistributedCacheEntryOptions
             {
-                await cache.SetStringAsync(cacheKey, response, new DistributedCacheEntryOptions
-                {
-                    AbsoluteExpiration = ToNextSixPm(DateTimeOffset.UtcNow)
-                }, token);
-            }
+                AbsoluteExpiration = ToNextSixPm(DateTimeOffset.UtcNow)
+            }, token);
         }
 
         return JsonSerializer.Deserialize<T>(response, jsonOptions)
-            ?? throw new Exception($"Failed to deserialize cached response from {cacheKey}. Result was null.");
+            ?? throw new AlphaVantageApiException(
+                $"Failed to deserialize response for {functionName} ({symbol}) from {cacheKey}. Result was null.",
+                body: response);
+    }
+
+    /// <summary>
+    /// Markers that identify an Alpha Vantage error message instead of a data payload.
+    /// </summary>
+    private static readonly string[] ApiErrorMarkers =
+    [
+        "Invalid API call",
+        "You have used",
+        "You have reached the API request limit",
+        "Premium Only",
+        "check your API key",
+    ];
+
+    private static void EnsureResponseIsValid(string functionName, string symbol, string response)
+    {
+        foreach (var marker in ApiErrorMarkers)
+        {
+            if (response.Contains(marker, StringComparison.OrdinalIgnoreCase))
+            {
+                var excerpt = response.Length <= 500 ? response : response[..500];
+                throw new AlphaVantageApiException(
+                    $"Alpha Vantage returned an error for {functionName} ({symbol}): {excerpt}",
+                    body: response);
+            }
+        }
     }
 
     private async Task Wait(double rpm = 73)

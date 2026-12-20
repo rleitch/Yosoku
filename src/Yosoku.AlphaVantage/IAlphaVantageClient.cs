@@ -6,6 +6,8 @@ public interface IAlphaVantageClient
 {
     Task<TimeSeriesResponse> TimeSeriesDailyAsync(string symbol, CancellationToken token);
 
+    Task<TimeSeriesResponse> TimeSeriesWeeklyAsync(string symbol, CancellationToken token);
+
     Task<TimeSeriesResponse> TimeSeriesMonthlyAsync(string symbol, CancellationToken token);
 
     Task<CompanyStatements<IncomeStatement>> GetIncomeStatements(string symbol, CancellationToken token);
