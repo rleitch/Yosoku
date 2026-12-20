@@ -39,7 +39,9 @@ public static class FactorEngine
         if (list.Count < 2) return null;
         var last2 = list.Skip(list.Count - 2).Take(2).ToList();
         if (last2[0] == null || last2[1] == null) return null;
-        return (last2[0].Value + last2[1].Value) / 2m;
+        var a = last2[0]!.Value;
+        var b = last2[1]!.Value;
+        return (a + b) / 2m;
     }
 
     /// <summary>
@@ -255,7 +257,7 @@ public static class FactorEngine
     {
         if (annualMargins == null || annualMargins.Count < 2) return null;
 
-        var values = annualMargins.Where(v => v != null).Select(v => (double)v.Value).ToList();
+        var values = annualMargins.Where(v => v != null).Cast<decimal>().Select(v => (double)v).ToList();
         if (values.Count < 2) return null;
 
         var mean = values.Average();
@@ -270,7 +272,7 @@ public static class FactorEngine
     {
         if (annualRoic == null || annualRoic.Count < 2) return null;
 
-        var values = annualRoic.Where(v => v != null).Select(v => (double)v.Value).ToList();
+        var values = annualRoic.Where(v => v != null).Cast<decimal>().Select(v => (double)v).ToList();
         if (values.Count < 2) return null;
 
         var mean = values.Average();
@@ -336,7 +338,7 @@ public static class FactorEngine
         if (last3Capex.Any(v => v == null) || last3Da.Any(v => v == null || v.Value == 0))
             return (1.0m, null);
 
-        var ratios = last3Capex.Zip(last3Da, (c, d) => c.Value / d.Value).ToList();
+        var ratios = last3Capex.Zip(last3Da, (c, d) => (c!.Value) / (d!.Value)).ToList();
         if (ratios.Any(r => r < 0.7m))
             return (0.9m, "Capex/D&A < 0.7 in last 3 years — 10% haircut on FCF-based factors");
 
@@ -361,7 +363,7 @@ public static class FactorEngine
         var valid = last5.Where(v => v != null).ToList();
         if (valid.Count == 0) return ttmValue;
 
-        var avg5y = valid.Average(v => (double)v.Value);
+        var avg5y = valid.Average(v => (double)(v!.Value));
         return 0.5m * ttmValue.Value + 0.5m * (decimal)avg5y;
     }
 
@@ -560,7 +562,10 @@ public static class FactorEngine
             foreach (var key in new[] { FactorNames.FcfMargin, FactorNames.CashConversion, FactorNames.FcfYield })
             {
                 if (factors[key] != null)
-                    factors[key] = factors[key].Value * haircut;
+                {
+                    var val = factors[key]!.Value;
+                    factors[key] = val * haircut;
+                }
             }
         }
 
