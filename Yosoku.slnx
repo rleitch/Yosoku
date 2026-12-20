@@ -1,12 +1,9 @@
 <Solution>
   <Folder Name="/Solution Items/">
-    <File Path="ARCHITECTURAL_BLUEPRINT.md" />
-    <File Path="MASTER_SPECIFICATION.md" />
-    <File Path="MATHEMATICAL_SPECIFICATION.md" />
+    <File Path="Master Specification.md" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Yosoku.AlphaVantage/Yosoku.AlphaVantage.csproj" />
-    <Project Path="src/Yosoku.Core/Yosoku.Core.csproj" Id="90fca472-4b25-4c1b-b440-5c0e036d994e" />
     <Project Path="src/Yosoku.Worker/Yosoku.Worker.csproj" />
   </Folder>
 </Solution>
