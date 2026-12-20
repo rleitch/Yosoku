@@ -4,6 +4,6 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Yosoku.AlphaVantage/Yosoku.AlphaVantage.csproj" />
-    <Project Path="src/Yosoku.Worker/Yosoku.Worker.csproj" />
+    <Project Path="src/Yosoku.Scoring/Yosoku.Scoring.csproj" Id="ef387e51-d504-4350-907e-e529e188a2d7" />
   </Folder>
 </Solution>
