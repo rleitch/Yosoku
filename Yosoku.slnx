@@ -6,4 +6,7 @@
     <Project Path="src/Yosoku.AlphaVantage/Yosoku.AlphaVantage.csproj" />
     <Project Path="src/Yosoku.Scoring/Yosoku.Scoring.csproj" Id="ef387e51-d504-4350-907e-e529e188a2d7" />
   </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Yosoku.Scoring.Tests/Yosoku.Scoring.Tests.csproj" Id="71fa6be8-7155-4466-87ea-420bb262a1b8" />
+  </Folder>
 </Solution>
