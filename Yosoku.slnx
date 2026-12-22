@@ -4,9 +4,8 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Yosoku.AlphaVantage/Yosoku.AlphaVantage.csproj" />
-    <Project Path="src/Yosoku.Scoring/Yosoku.Scoring.csproj" Id="ef387e51-d504-4350-907e-e529e188a2d7" />
   </Folder>
   <Folder Name="/test/">
-    <Project Path="test/Yosoku.Scoring.Tests/Yosoku.Scoring.Tests.csproj" Id="71fa6be8-7155-4466-87ea-420bb262a1b8" />
+    <Project Path="test/Yosoku.AlphaVantage.Tests/Yosoku.AlphaVantage.Tests.csproj" Id="20aa29ae-354d-4647-bd7b-7694f64f7089" />
   </Folder>
 </Solution>
